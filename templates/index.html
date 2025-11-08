@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+        }
+        h1, h2 {
+            color: #1c1e21;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 10px;
+        }
+        h1 { font-size: 28px; }
+        h2 { font-size: 22px; }
+
+        form {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        form label {
+            margin-right: 10px;
+            font-weight: bold;
+            white-space: nowrap; 
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button[type="submit"] {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f9f9f9;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 17px;
+        }
+        li a {
+            color: #dc3545;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        li a:hover {
+            text-decoration: underline;
+        }
+        .btn-delete {
+            padding: 6px 12px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-delete:hover {
+            background-color: #c82333;
+            text-decoration: none;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<h1>Minha Lista de Tarefas</h1>  
+
+<form method="POST">
+
+<label>Nova Tarefa: </label>    
+<input type="text" name="tarefa" required>
+<button type ="submit">Adicionar</button>
+
+</form>
+
+<h2>Tarefas Atuais</h2> 
+
+<ul>
+    {% for tarefa in tarefas %}
+    <li> {{tarefa}} </li>
+
+    <a href="{{ url_for('deletar', index=loop.index0) }}" class="btn-delete">Deletar</a>
+    {% endfor %}
+</ul>
+</body>
+</html>
